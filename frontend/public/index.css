@@ -1,0 +1,294 @@
+/* General Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  padding: 20px;
+  line-height: 1.4;
+}
+
+/* Header */
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 2.2em;
+  font-weight: 600;
+}
+
+/* Controls container */
+#controls-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  justify-content: flex-start;
+}
+
+/* Button styling */
+#wallet-button,
+.inventory-toggle {
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: white;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Wallet and inventory containers */
+#wallet-container, 
+#inventory-container {
+  position: relative;
+}
+
+/* Dropdown styling */
+#wallet-dropdown,
+#inventory-list-wrapper {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 300px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 100;
+  margin-top: 5px;
+}
+
+#wallet-dropdown.show {
+  display: block;
+}
+
+#wallet-dropdown.hidden {
+  display: none;
+}
+
+/* Transaction list */
+#transaction-list {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+#transaction-list li {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Balance graph placeholder */
+#balance-graph {
+  height: 100px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inventory list */
+#inventory-list {
+  list-style: none;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+#inventory-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+#inventory-list button {
+  padding: 4px 8px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Product cards */
+.product {
+  width: 100%;
+  height: 400px;
+  perspective: 1000px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, 
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Product content */
+.product-img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.product h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.product p {
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+
+.price {
+  font-size: 16px !important;
+  font-weight: bold !important;
+  color: #27ae60 !important;
+  margin: 8px 0 !important;
+}
+
+.qty {
+  color: #e74c3c !important;
+  font-weight: 500 !important;
+  margin-bottom: 15px !important;
+}
+
+/* Buy controls */
+.buy-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.buy-controls input {
+  width: 60px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.buy-controls button {
+  padding: 8px 12px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Chart styling */
+canvas {
+  width: 200px !important;
+  height: 150px !important;
+  border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+  
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+  
+  .product {
+    height: 370px;
+  }
+  
+  #wallet-dropdown,
+  #inventory-list-wrapper {
+    width: 280px;
+  }
+  
+  h1 {
+    font-size: 1.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  #controls-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  #wallet-dropdown,
+  #inventory-list-wrapper {
+    width: 100%;
+    position: static;
+    margin-top: 10px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+  }
+}
