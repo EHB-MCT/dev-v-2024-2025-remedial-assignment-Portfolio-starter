@@ -1,0 +1,89 @@
+/* App.css - minimal base styles for NFT Trading Game */
+
+body {
+  margin: 0;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.site-header {
+  background: #111;
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+.nav .brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+main {
+  padding: 1rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+input[type="email"],
+input[type="password"] {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #222;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #222;
+  background: #fff;
+}
+
+.button:hover {
+  background: #f0f0f0;
+}
+
+.button--link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #0066cc;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Trend indicators */
+.trend {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-weight: 700;
+}
+
+.trend--up {
+  color: #138a36; /* green */
+}
+
+.trend--down {
+  color: #cc2936; /* red */
+}
